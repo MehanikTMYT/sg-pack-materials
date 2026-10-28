@@ -3,7 +3,10 @@
     "can_salvage": true,
     "categories": [],
     "gear_type_blacklist": [],
-    "ingredient": "regions_unexplored:socotra_planks",
+    "ingredient": {
+      "neoforge:ingredient_type": "silentgear:optional_tag",
+      "tag": "#sgpackmaterials:wood/socotra"
+    },
     "part_substitutes": {}
   },
   "display": {

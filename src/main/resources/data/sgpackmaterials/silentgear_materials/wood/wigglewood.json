@@ -3,7 +3,10 @@
     "can_salvage": true,
     "categories": [],
     "gear_type_blacklist": [],
-    "ingredient": "undergarden:wigglewood_planks",
+    "ingredient": {
+      "neoforge:ingredient_type": "silentgear:optional_tag",
+      "tag": "#sgpackmaterials:wood/wigglewood"
+    },
     "part_substitutes": {}
   },
   "display": {

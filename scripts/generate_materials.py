@@ -54,6 +54,11 @@ def simple_ingredient(tag):
     return {"neoforge:ingredient_type": "silentgear:optional_tag", "tag": f"#c:{tag}"}
 
 
+def ns_ingredient(ns, tag):
+    """optional_tag in a custom namespace; the tag file is emitted next to the material."""
+    return {"neoforge:ingredient_type": "silentgear:optional_tag", "tag": f"#{ns}:{tag}"}
+
+
 def item_ingredient(item_id):
     return item_id
 
@@ -105,8 +110,16 @@ def gem(name, en, ru, color, tag, **kw):
 
 
 def wood(name, en, ru, color, planks_id):
+    """Wood material via a per-wood item tag in our namespace.
+
+    DataResourceManager decodes materials against VanillaRegistries (no modded items),
+    so a plain item id cannot be resolved at decode time. Each wood gets its own tag
+    file data/sgpackmaterials/tags/item/wood/<name>.json containing the planks item;
+    tags resolve lazily at runtime, so this works for modded planks.
+    """
     return {"kind": "wood", "name": name, "en": en, "ru": ru, "color": color,
-            "ingredient": item_ingredient(planks_id)}
+            "ingredient": ns_ingredient("sgpackmaterials", f"wood/{name}"),
+            "tag_values": [planks_id]}
 
 
 # ---------------------------------------------------------------------------
@@ -303,6 +316,11 @@ for n, en, ru, col in ru_woods:
 # ---------------------------------------------------------------------------
 os.makedirs(DATA, exist_ok=True)
 os.makedirs(ASSETS, exist_ok=True)
+# stale per-wood tags from previous runs must not survive a regeneration
+import shutil
+tags_root = os.path.join(ROOT, "src", "main", "resources", "data", "sgpackmaterials", "tags")
+if os.path.isdir(tags_root):
+    shutil.rmtree(tags_root)
 en_us = {}
 ru_ru = {}
 
@@ -335,9 +353,14 @@ def emit_material(key, en, ru, color, doc, is_wood):
         "part_substitutes": {},
     }
     if is_wood:
-        crafting["ingredient"] = doc
+        crafting["ingredient"] = doc["ingredient"]
         out = {"type": "silentgear:simple", "parent": "silentgear:wood",
                "crafting": crafting, "display": display, "properties": {}}
+        # The per-wood item tag the ingredient references.
+        tags_dir = os.path.join(ROOT, "src", "main", "resources", "data", "sgpackmaterials", "tags", "item", "wood")
+        os.makedirs(tags_dir, exist_ok=True)
+        write_json(os.path.join(tags_dir, f"{doc['name']}.json"),
+                   {"replace": False, "values": doc["tag_values"]})
     else:
         crafting["ingredient"] = doc["ingredient"]
         crafting["categories"] = list(doc["categories"])
@@ -353,7 +376,7 @@ def emit_material(key, en, ru, color, doc, is_wood):
 
 for m in materials:
     if m["kind"] == "wood":
-        emit_material(f"wood/{m['name']}", m["en"], m["ru"], m["color"], m["ingredient"], True)
+        emit_material(f"wood/{m['name']}", m["en"], m["ru"], m["color"], m, True)
     else:
         emit_material(m["name"], m["en"], m["ru"], m["color"], m, False)
 

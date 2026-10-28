@@ -3,7 +3,10 @@
     "can_salvage": true,
     "categories": [],
     "gear_type_blacklist": [],
-    "ingredient": "undergarden:ancient_root_planks",
+    "ingredient": {
+      "neoforge:ingredient_type": "silentgear:optional_tag",
+      "tag": "#sgpackmaterials:wood/ancient_root"
+    },
     "part_substitutes": {}
   },
   "display": {
