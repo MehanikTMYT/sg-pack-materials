@@ -1,0 +1,66 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "gem",
+      "intermediate"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "neoforge:ingredient_type": "silentgear:optional_tag",
+      "tag": "#c:silicon"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FF48484C",
+    "equippable": {
+      "always_use_tint": true,
+      "asset_id": "silentgear:generic_shiny",
+      "compound_asset_id": "silentgear:generic_shiny",
+      "equip_sound": "minecraft:item.armor.equip_generic"
+    },
+    "main_texture_type": "HIGH_CONTRAST",
+    "name": {
+      "translate": "material.sgpackmaterials.silicon"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:main": {
+      "armor": 13.0,
+      "armor/boots": 1.7,
+      "armor/chestplate": 5.2,
+      "armor/helmet": 1.7,
+      "armor/leggings": 4.3,
+      "armor_durability": 13.0,
+      "attack_damage": 1.5,
+      "attack_speed": 0.2,
+      "charging_value": 0.7,
+      "draw_speed": 0.1,
+      "durability": 260.0,
+      "enchantment_value": 18.0,
+      "harvest_speed": 6.0,
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "minecraft:incorrect_for_iron_tool",
+        "level_hint": "2",
+        "name": "silicon"
+      },
+      "magic_armor": 0.0,
+      "magic_damage": 0.0,
+      "projectile_accuracy": 1.0,
+      "projectile_speed": 1.0,
+      "ranged_damage": 0.0,
+      "rarity": 25.0,
+      "traits": [
+        {
+          "conditions": [],
+          "level": 1,
+          "trait": "silentgear:flexible"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

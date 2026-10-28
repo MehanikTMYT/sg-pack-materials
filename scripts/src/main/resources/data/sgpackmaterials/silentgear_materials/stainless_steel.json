@@ -1,0 +1,72 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "metal",
+      "advanced"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "neoforge:ingredient_type": "silentgear:optional_tag",
+      "tag": "#c:ingots/stainless_steel"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FFBFCBD4",
+    "equippable": {
+      "always_use_tint": true,
+      "asset_id": "silentgear:generic_shiny",
+      "compound_asset_id": "silentgear:generic_shiny",
+      "equip_sound": "minecraft:item.armor.equip_generic"
+    },
+    "main_texture_type": "HIGH_CONTRAST",
+    "name": {
+      "translate": "material.sgpackmaterials.stainless_steel"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:main": {
+      "armor": 20.0,
+      "armor/boots": 2.7,
+      "armor/chestplate": 8.0,
+      "armor/helmet": 2.7,
+      "armor/leggings": 6.7,
+      "armor_durability": 43.0,
+      "armor_toughness": 2.5,
+      "attack_damage": 4.0,
+      "attack_speed": 0.0,
+      "charging_value": 0.7,
+      "draw_speed": 0.1,
+      "durability": 860.0,
+      "enchantment_value": 14.0,
+      "harvest_speed": 9.0,
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "minecraft:incorrect_for_diamond_tool",
+        "level_hint": "3",
+        "name": "stainless_steel"
+      },
+      "magic_armor": 0.0,
+      "magic_damage": 0.0,
+      "projectile_accuracy": 1.0,
+      "projectile_speed": 1.0,
+      "ranged_damage": 0.0,
+      "rarity": 55.0,
+      "traits": [
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:malleable"
+        },
+        {
+          "conditions": [],
+          "level": 2,
+          "trait": "silentgear:sturdy"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

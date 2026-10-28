@@ -1,0 +1,67 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [
+      "metal",
+      "advanced"
+    ],
+    "gear_type_blacklist": [],
+    "ingredient": {
+      "neoforge:ingredient_type": "silentgear:optional_tag",
+      "tag": "#c:ingots/iridium"
+    },
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FFD9E4EC",
+    "equippable": {
+      "always_use_tint": true,
+      "asset_id": "silentgear:generic_shiny",
+      "compound_asset_id": "silentgear:generic_shiny",
+      "equip_sound": "minecraft:item.armor.equip_generic"
+    },
+    "main_texture_type": "HIGH_CONTRAST",
+    "name": {
+      "translate": "material.sgpackmaterials.iridium"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:empty",
+  "properties": {
+    "silentgear:main": {
+      "armor": 23.0,
+      "armor/boots": 3.1,
+      "armor/chestplate": 9.2,
+      "armor/helmet": 3.1,
+      "armor/leggings": 7.7,
+      "armor_durability": 57.5,
+      "armor_toughness": 3.5,
+      "attack_damage": 5.0,
+      "attack_speed": 0.0,
+      "charging_value": 0.7,
+      "draw_speed": 0.1,
+      "durability": 1150.0,
+      "enchantment_value": 14.0,
+      "harvest_speed": 10.0,
+      "harvest_tier": {
+        "incorrect_blocks_for_tool": "minecraft:incorrect_for_netherite_tool",
+        "level_hint": "4",
+        "name": "iridium"
+      },
+      "magic_armor": 0.0,
+      "magic_damage": 0.0,
+      "projectile_accuracy": 1.0,
+      "projectile_speed": 1.0,
+      "ranged_damage": 0.0,
+      "rarity": 75.0,
+      "traits": [
+        {
+          "conditions": [],
+          "level": 3,
+          "trait": "silentgear:malleable"
+        }
+      ]
+    }
+  },
+  "type": "silentgear:simple"
+}

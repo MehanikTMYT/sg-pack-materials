@@ -1,0 +1,26 @@
+{
+  "crafting": {
+    "can_salvage": true,
+    "categories": [],
+    "gear_type_blacklist": [],
+    "ingredient": "regions_unexplored:kapok_planks",
+    "part_substitutes": {}
+  },
+  "display": {
+    "color": "#FFCE9F7C",
+    "equippable": {
+      "always_use_tint": true,
+      "asset_id": "silentgear:generic_flat",
+      "compound_asset_id": "silentgear:generic_flat",
+      "equip_sound": "minecraft:item.armor.equip_generic"
+    },
+    "main_texture_type": "LOW_CONTRAST",
+    "name": {
+      "translate": "material.sgpackmaterials.wood.kapok"
+    },
+    "name_prefix": ""
+  },
+  "parent": "silentgear:wood",
+  "properties": {},
+  "type": "silentgear:simple"
+}

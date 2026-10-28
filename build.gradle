@@ -1,0 +1,17 @@
+// Data-only mod: packages src/main/resources into a mod jar. No Java, no runs.
+plugins {
+    id 'java'
+}
+
+group = 'ru.mehtm.sgpackmaterials'
+version = '1.0.0'
+
+base {
+    archivesName = 'sg-pack-materials'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}

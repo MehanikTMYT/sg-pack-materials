@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId = "sgpackmaterials"
+version = "1.0.0"
+displayName = "Silent Gear Pack Materials"
+description = '''
+Silent Gear materials for mods already ported in the modpack:
+Applied Energistics 2, Refined Storage, The Undergarden, Regions Unexplored,
+Modern Industrialization, Mekanism Extras and Ender IO (the Ender IO materials
+stay hidden until that mod is ported).
+Data-only mod: no code, no entries — the materials are plain datapack files
+under data/sgpackmaterials/silentgear_materials/.
+'''
+authors = "MehTMT fleet agents"
+
+[[dependencies.sgpackmaterials]]
+modId = "silentgear"
+type = "optional"
+versionRange = "[4,)"
+ordering = "AFTER"
+side = "BOTH"
